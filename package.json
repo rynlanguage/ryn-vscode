@@ -3,7 +3,7 @@
   "displayName": "Ryn",
   "description": "Ryn language support: syntax highlighting, completion, hover, signature help, go to definition, outline, and ryn check diagnostics.",
   "version": "0.1.1",
-  "publisher": "rynlanguage",
+  "publisher": "v3nn7",
   "license": "MPL-2.0",
   "repository": {
     "type": "git",
