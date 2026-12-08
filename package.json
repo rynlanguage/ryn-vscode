@@ -69,6 +69,14 @@
         "title": "Ryn: Check Current File"
       },
       {
+        "command": "ryn.test",
+        "title": "Ryn: Run Tests"
+      },
+      {
+        "command": "ryn.fmt",
+        "title": "Ryn: Format Document"
+      },
+      {
         "command": "ryn.reindex",
         "title": "Ryn: Re-index Workspace"
       }

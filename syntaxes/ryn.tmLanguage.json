@@ -46,7 +46,7 @@
       "endCaptures": { "0": { "name": "punctuation.definition.attribute.ryn" } },
       "patterns": [
         {
-          "match": "\\b(repr|drop|derive)\\b",
+          "match": "\\b(repr|drop|derive|kernel|test)\\b",
           "name": "entity.name.function.attribute.ryn"
         },
         { "match": "\\b[A-Z][A-Za-z0-9_]*\\b", "name": "entity.name.type.trait.ryn" },
@@ -61,11 +61,12 @@
       "end": "\"",
       "endCaptures": { "0": { "name": "punctuation.definition.string.end.ryn" } },
       "patterns": [
-        { "match": "\\\\[0nrt\"\\\\]", "name": "constant.character.escape.ryn" },
+        { "match": "\\\\u\\{[0-9A-Fa-f_]+\\}", "name": "constant.character.escape.unicode.ryn" },
+        { "match": "\\\\[0nrt'\"\\\\]", "name": "constant.character.escape.ryn" },
         { "match": "\\\\.", "name": "invalid.illegal.escape.ryn" },
         {
           "name": "meta.interpolation.ryn",
-          "match": "(\\{)([A-Za-z_][A-Za-z0-9_]*(?:\\.[A-Za-z_][A-Za-z0-9_]*)*)(\\})",
+          "match": "(\\{)([^{}]+)(\\})",
           "captures": {
             "1": { "name": "punctuation.section.interpolation.begin.ryn" },
             "2": { "name": "variable.other.interpolated.ryn" },
@@ -88,7 +89,7 @@
           }
         },
         {
-          "match": "\\b(struct|enum|shape|type|extend|namespace)\\s+([A-Za-z_][A-Za-z0-9_]*)",
+          "match": "\\b(struct|enum|shape|type|extend|namespace|bitflags)\\s+([A-Za-z_][A-Za-z0-9_]*)",
           "captures": {
             "1": { "name": "keyword.declaration.type.ryn storage.type.ryn" },
             "2": { "name": "entity.name.type.ryn" }
@@ -113,7 +114,7 @@
     "keywords": {
       "patterns": [
         {
-          "match": "\\b(when|else|while|for|in|break|continue|return|choose)\\b",
+          "match": "\\b(when|else|while|for|in|break|continue|return|choose|defer)\\b",
           "name": "keyword.control.ryn"
         },
         { "match": "\\b(echo)\\b", "name": "keyword.other.echo.ryn support.function.builtin.ryn" },
@@ -121,13 +122,13 @@
         { "match": "\\b(pub|mut|extern)\\b", "name": "storage.modifier.ryn" },
         { "match": "\\b(fun)\\b", "name": "keyword.declaration.function.ryn storage.type.function.ryn" },
         {
-          "match": "\\b(struct|enum|shape|type|extend|namespace|const|use)\\b",
+          "match": "\\b(struct|enum|shape|type|extend|namespace|const|use|bitflags)\\b",
           "name": "storage.type.ryn"
         },
         { "match": "\\b(self)\\b", "name": "variable.language.self.ryn" },
         { "match": "\\b(Self)\\b", "name": "entity.name.type.self.ryn" },
         {
-          "match": "\\b(sizeof|alignof|load_library|load_symbol|unload_library|pointer_is_null)\\b(?=\\s*\\()",
+          "match": "\\b(sizeof|alignof|offset_of|static_assert|comptime|field_count|variant_count|type_name|has_field|print|eprint|write|panic|assert|assert_message|exit|load_library|load_symbol|unload_library|pointer_is_null)\\b(?=\\s*\\()",
           "name": "support.function.builtin.ryn"
         }
       ]
@@ -147,7 +148,7 @@
     },
     "constants": {
       "patterns": [
-        { "match": "\\b(true|false)\\b", "name": "constant.language.boolean.ryn" },
+        { "match": "\\b(true|false|null)\\b", "name": "constant.language.boolean.ryn" },
         { "match": "\\b(Some|None|Ok|Err)\\b", "name": "support.constant.variant.ryn" },
         { "match": "\\b[A-Z][A-Z0-9_]+\\b", "name": "variable.other.constant.ryn" }
       ]
@@ -184,7 +185,7 @@
         { "match": "=>|->", "name": "keyword.operator.arrow.ryn" },
         { "match": "&raw\\b", "name": "keyword.operator.raw-reference.ryn" },
         { "match": "==|!=|<=|>=|&&|\\|\\||!", "name": "keyword.operator.logical.ryn" },
-        { "match": "<<|>>|\\+=|-=|\\*=|/=|%=|[-+*/%&|^<>=?]", "name": "keyword.operator.ryn" }
+        { "match": "\\|>|\\?\\?|\\?\\.|\\.\\.=?|<<|>>|\\+=|-=|\\*=|/=|%=|[-+*/%&|^<>=?]", "name": "keyword.operator.ryn" }
       ]
     },
     "punctuation": {

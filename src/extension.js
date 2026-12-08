@@ -1,6 +1,8 @@
 'use strict';
 
 const vscode = require('vscode');
+const fs = require('fs');
+const os = require('os');
 const path = require('path');
 const { execFile } = require('child_process');
 const { WorkspaceIndex, findProjectDir } = require('./workspace');
@@ -233,6 +235,36 @@ class Checker {
   }
 }
 
+class FormattingProvider {
+  provideDocumentFormattingEdits(document) {
+    const exe = config().get('path', 'ryn') || 'ryn';
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'ryn-fmt-'));
+    const tmpFile = path.join(tmpDir, 'format.ryn');
+    fs.writeFileSync(tmpFile, document.getText(), 'utf8');
+    return new Promise((resolve) => {
+      execFile(exe, ['fmt', tmpFile], { timeout: 15000, windowsHide: true }, (error) => {
+        try {
+          if (error) {
+            resolve([]);
+            return;
+          }
+          const formatted = fs.readFileSync(tmpFile, 'utf8');
+          if (formatted === document.getText().replace(/\r\n/g, '\n')) {
+            resolve([]);
+            return;
+          }
+          const lastLine = document.lineCount - 1;
+          const endPos = document.lineAt(lastLine).range.end;
+          const fullRange = new vscode.Range(new vscode.Position(0, 0), endPos);
+          resolve([vscode.TextEdit.replace(fullRange, formatted)]);
+        } finally {
+          try { fs.rmSync(tmpDir, { recursive: true, force: true }); } catch {}
+        }
+      });
+    });
+  }
+}
+
 function runInTerminal(command) {
   const editor = vscode.window.activeTextEditor;
   if (!editor || editor.document.languageId !== LANGUAGE) {
@@ -260,6 +292,7 @@ function activate(context) {
     vscode.languages.registerDefinitionProvider(SELECTOR, new DefinitionProvider()),
     vscode.languages.registerSignatureHelpProvider(SELECTOR, new SignatureProvider(), '(', ','),
     vscode.languages.registerDocumentSymbolProvider(SELECTOR, new SymbolProvider()),
+    vscode.languages.registerDocumentFormattingEditProvider(SELECTOR, new FormattingProvider()),
     vscode.workspace.onDidSaveTextDocument((doc) => {
       if (doc.languageId === LANGUAGE) index.indexFile(doc.uri.fsPath, doc.getText());
       if (doc.fileName.endsWith('ryn.yaml')) rescan();
@@ -272,6 +305,8 @@ function activate(context) {
     vscode.workspace.onDidChangeWorkspaceFolders(rescan),
     vscode.commands.registerCommand('ryn.run', () => runInTerminal('run')),
     vscode.commands.registerCommand('ryn.build', () => runInTerminal('build')),
+    vscode.commands.registerCommand('ryn.test', () => runInTerminal('test')),
+    vscode.commands.registerCommand('ryn.fmt', () => vscode.commands.executeCommand('editor.action.formatDocument')),
     vscode.commands.registerCommand('ryn.check', () => {
       const editor = vscode.window.activeTextEditor;
       if (editor) checker.check(editor.document);

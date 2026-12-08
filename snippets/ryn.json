@@ -120,5 +120,50 @@
       "}"
     ],
     "description": "Rynix window, GPU and frame loop"
+  },
+  "test function": {
+    "prefix": "test",
+    "body": ["#[test]", "fun ${1:test_name}() {", "\tassert(${2:true})", "\t$0", "}"],
+    "description": "Unit test function for ryn test"
+  },
+  "bitflags": {
+    "prefix": "bitflags",
+    "body": ["bitflags ${1:Flags}: u32 {", "\t${2:NONE} = 0,", "\t${3:ACTIVE} = 1,", "\t$0", "}"],
+    "description": "Bitflags declaration"
+  },
+  "gpu kernel": {
+    "prefix": "kernel",
+    "body": ["#[kernel(local = ${1:64})]", "fun ${2:compute}(${3:out}: &mut [${4:f32}]) {", "\tid := global_id()", "\t$0", "}"],
+    "description": "SPIR-V GPU compute kernel"
+  },
+  "static_assert": {
+    "prefix": "sassert",
+    "body": ["static_assert(${1:condition}, \"${2:message}\")"],
+    "description": "Compile-time assertion"
+  },
+  "struct update": {
+    "prefix": "spread",
+    "body": ["${1:Type} { ${2:field}: ${3:value}, ..${4:base} }"],
+    "description": "Struct literal with ..base spread"
+  },
+  "canvas 2d/3d loop": {
+    "prefix": "canvas",
+    "body": [
+      "use std::canvas",
+      "use std::keyboard",
+      "use std::time",
+      "",
+      "fun main() {",
+      "\twin := canvas::Canvas::open(\"${1:Ryn App}\", ${2:320}, ${3:240}, ${4:2})",
+      "\twhile win.is_open() {",
+      "\t\twhen keyboard::key_pressed(keyboard::Key::Escape) { break }",
+      "\t\twin.clear(canvas::Color::SPACE)",
+      "\t\t$0",
+      "\t\twin.present()",
+      "\t\ttime::sleep(16)",
+      "\t}",
+      "}"
+    ],
+    "description": "std::canvas 2D/3D window loop"
   }
 }
