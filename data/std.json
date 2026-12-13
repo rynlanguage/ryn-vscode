@@ -1694,6 +1694,198 @@
     "doc": ""
    }
   ],
+  "cli": [
+   {
+    "kind": "struct",
+    "name": "CliOption",
+    "module": "std::cli",
+    "pub": true,
+    "doc": "",
+    "signature": "struct CliOption"
+   },
+   {
+    "kind": "field",
+    "name": "key",
+    "module": "std::cli",
+    "owner": "CliOption",
+    "pub": true,
+    "returns": "String",
+    "signature": "key: String",
+    "doc": ""
+   },
+   {
+    "kind": "field",
+    "name": "value",
+    "module": "std::cli",
+    "owner": "CliOption",
+    "pub": true,
+    "returns": "String",
+    "signature": "value: String",
+    "doc": ""
+   },
+   {
+    "kind": "struct",
+    "name": "Cli",
+    "module": "std::cli",
+    "pub": true,
+    "doc": "",
+    "signature": "struct Cli"
+   },
+   {
+    "kind": "field",
+    "name": "flags",
+    "module": "std::cli",
+    "owner": "Cli",
+    "pub": true,
+    "returns": "Vec<String>",
+    "signature": "flags: Vec<String>",
+    "doc": ""
+   },
+   {
+    "kind": "field",
+    "name": "options",
+    "module": "std::cli",
+    "owner": "Cli",
+    "pub": true,
+    "returns": "Vec<CliOption>",
+    "signature": "options: Vec<CliOption>",
+    "doc": ""
+   },
+   {
+    "kind": "field",
+    "name": "positionals",
+    "module": "std::cli",
+    "owner": "Cli",
+    "pub": true,
+    "returns": "Vec<String>",
+    "signature": "positionals: Vec<String>",
+    "doc": ""
+   },
+   {
+    "kind": "associated",
+    "name": "from_args",
+    "module": "std::cli",
+    "pub": true,
+    "owner": "Cli",
+    "signature": "pub fun from_args() -> Cli",
+    "params": [],
+    "returns": "Cli",
+    "doc": ""
+   },
+   {
+    "kind": "associated",
+    "name": "parse",
+    "module": "std::cli",
+    "pub": true,
+    "owner": "Cli",
+    "signature": "pub fun parse(raw: Vec<String>) -> Cli",
+    "params": [
+     "raw: Vec<String>"
+    ],
+    "returns": "Cli",
+    "doc": ""
+   },
+   {
+    "kind": "method",
+    "name": "has",
+    "module": "std::cli",
+    "pub": true,
+    "owner": "Cli",
+    "signature": "pub fun has(self, flag: str) -> bool",
+    "params": [
+     "flag: str"
+    ],
+    "returns": "bool",
+    "doc": ""
+   },
+   {
+    "kind": "method",
+    "name": "get",
+    "module": "std::cli",
+    "pub": true,
+    "owner": "Cli",
+    "signature": "pub fun get(self, key: str) -> Option<String>",
+    "params": [
+     "key: str"
+    ],
+    "returns": "Option<String>",
+    "doc": ""
+   },
+   {
+    "kind": "method",
+    "name": "get_or",
+    "module": "std::cli",
+    "pub": true,
+    "owner": "Cli",
+    "signature": "pub fun get_or(self, key: str, fallback: str) -> String",
+    "params": [
+     "key: str",
+     "fallback: str"
+    ],
+    "returns": "String",
+    "doc": ""
+   },
+   {
+    "kind": "method",
+    "name": "get_i32",
+    "module": "std::cli",
+    "pub": true,
+    "owner": "Cli",
+    "signature": "pub fun get_i32(self, key: str, fallback: i32) -> i32",
+    "params": [
+     "key: str",
+     "fallback: i32"
+    ],
+    "returns": "i32",
+    "doc": ""
+   },
+   {
+    "kind": "method",
+    "name": "subcommand",
+    "module": "std::cli",
+    "pub": true,
+    "owner": "Cli",
+    "signature": "pub fun subcommand(self) -> Option<String>",
+    "params": [],
+    "returns": "Option<String>",
+    "doc": ""
+   },
+   {
+    "kind": "method",
+    "name": "positional",
+    "module": "std::cli",
+    "pub": true,
+    "owner": "Cli",
+    "signature": "pub fun positional(self, index: u64) -> Option<String>",
+    "params": [
+     "index: u64"
+    ],
+    "returns": "Option<String>",
+    "doc": ""
+   },
+   {
+    "kind": "method",
+    "name": "positional_count",
+    "module": "std::cli",
+    "pub": true,
+    "owner": "Cli",
+    "signature": "pub fun positional_count(self) -> u64",
+    "params": [],
+    "returns": "u64",
+    "doc": ""
+   },
+   {
+    "kind": "method",
+    "name": "wants_help",
+    "module": "std::cli",
+    "pub": true,
+    "owner": "Cli",
+    "signature": "pub fun wants_help(self) -> bool",
+    "params": [],
+    "returns": "bool",
+    "doc": ""
+   }
+  ],
   "cpu": [
    {
     "kind": "function",
@@ -2682,6 +2874,181 @@
      "body: str"
     ],
     "returns": "Result<HttpResponse, String>",
+    "doc": ""
+   }
+  ],
+  "ini": [
+   {
+    "kind": "struct",
+    "name": "Ini",
+    "module": "std::ini",
+    "pub": true,
+    "doc": "",
+    "signature": "struct Ini"
+   },
+   {
+    "kind": "associated",
+    "name": "new",
+    "module": "std::ini",
+    "pub": true,
+    "owner": "Ini",
+    "signature": "pub fun new() -> Ini",
+    "params": [],
+    "returns": "Ini",
+    "doc": ""
+   },
+   {
+    "kind": "associated",
+    "name": "parse",
+    "module": "std::ini",
+    "pub": true,
+    "owner": "Ini",
+    "signature": "pub fun parse(text: String) -> Ini",
+    "params": [
+     "text: String"
+    ],
+    "returns": "Ini",
+    "doc": ""
+   },
+   {
+    "kind": "associated",
+    "name": "load",
+    "module": "std::ini",
+    "pub": true,
+    "owner": "Ini",
+    "signature": "pub fun load(path: String) -> Option<Ini>",
+    "params": [
+     "path: String"
+    ],
+    "returns": "Option<Ini>",
+    "doc": ""
+   },
+   {
+    "kind": "method",
+    "name": "set",
+    "module": "std::ini",
+    "pub": true,
+    "owner": "Ini",
+    "signature": "pub fun set(mut self, section: String, key: String, value: String)",
+    "params": [
+     "section: String",
+     "key: String",
+     "value: String"
+    ],
+    "returns": "",
+    "doc": ""
+   },
+   {
+    "kind": "method",
+    "name": "has",
+    "module": "std::ini",
+    "pub": true,
+    "owner": "Ini",
+    "signature": "pub fun has(self, section: String, key: String) -> bool",
+    "params": [
+     "section: String",
+     "key: String"
+    ],
+    "returns": "bool",
+    "doc": ""
+   },
+   {
+    "kind": "method",
+    "name": "get",
+    "module": "std::ini",
+    "pub": true,
+    "owner": "Ini",
+    "signature": "pub fun get(self, section: String, key: String) -> Option<String>",
+    "params": [
+     "section: String",
+     "key: String"
+    ],
+    "returns": "Option<String>",
+    "doc": ""
+   },
+   {
+    "kind": "method",
+    "name": "get_or",
+    "module": "std::ini",
+    "pub": true,
+    "owner": "Ini",
+    "signature": "pub fun get_or(self, section: String, key: String, fallback: String) -> String",
+    "params": [
+     "section: String",
+     "key: String",
+     "fallback: String"
+    ],
+    "returns": "String",
+    "doc": ""
+   },
+   {
+    "kind": "method",
+    "name": "get_i32",
+    "module": "std::ini",
+    "pub": true,
+    "owner": "Ini",
+    "signature": "pub fun get_i32(self, section: String, key: String, fallback: i32) -> i32",
+    "params": [
+     "section: String",
+     "key: String",
+     "fallback: i32"
+    ],
+    "returns": "i32",
+    "doc": ""
+   },
+   {
+    "kind": "method",
+    "name": "get_bool",
+    "module": "std::ini",
+    "pub": true,
+    "owner": "Ini",
+    "signature": "pub fun get_bool(self, section: String, key: String, fallback: bool) -> bool",
+    "params": [
+     "section: String",
+     "key: String",
+     "fallback: bool"
+    ],
+    "returns": "bool",
+    "doc": ""
+   },
+   {
+    "kind": "method",
+    "name": "env",
+    "module": "std::ini",
+    "pub": true,
+    "owner": "Ini",
+    "signature": "pub fun env(self, key: String) -> Option<String>",
+    "params": [
+     "key: String"
+    ],
+    "returns": "Option<String>",
+    "doc": ""
+   },
+   {
+    "kind": "method",
+    "name": "env_or",
+    "module": "std::ini",
+    "pub": true,
+    "owner": "Ini",
+    "signature": "pub fun env_or(self, key: String, fallback: String) -> String",
+    "params": [
+     "key: String",
+     "fallback: String"
+    ],
+    "returns": "String",
+    "doc": ""
+   },
+   {
+    "kind": "method",
+    "name": "save",
+    "module": "std::ini",
+    "pub": true,
+    "owner": "Ini",
+    "signature": "pub fun save(self, path: String) -> bool",
+    "params": [
+     "path: String"
+    ],
+    "returns": "bool",
     "doc": ""
    }
   ],
@@ -4110,6 +4477,19 @@
    },
    {
     "kind": "function",
+    "name": "key_code",
+    "module": "std::keyboard",
+    "pub": true,
+    "owner": "",
+    "signature": "pub fun key_code(key: Key) -> u32",
+    "params": [
+     "key: Key"
+    ],
+    "returns": "u32",
+    "doc": ""
+   },
+   {
+    "kind": "function",
     "name": "key_down",
     "module": "std::keyboard",
     "pub": true,
@@ -4149,6 +4529,72 @@
    },
    {
     "kind": "function",
+    "name": "key_from_name",
+    "module": "std::keyboard",
+    "pub": true,
+    "owner": "",
+    "signature": "pub fun key_from_name(name: str) -> Key",
+    "params": [
+     "name: str"
+    ],
+    "returns": "Key",
+    "doc": ""
+   },
+   {
+    "kind": "function",
+    "name": "input",
+    "module": "std::keyboard",
+    "pub": true,
+    "owner": "",
+    "signature": "pub fun input(name: str) -> bool",
+    "params": [
+     "name: str"
+    ],
+    "returns": "bool",
+    "doc": ""
+   },
+   {
+    "kind": "function",
+    "name": "input_pressed",
+    "module": "std::keyboard",
+    "pub": true,
+    "owner": "",
+    "signature": "pub fun input_pressed(name: str) -> bool",
+    "params": [
+     "name: str"
+    ],
+    "returns": "bool",
+    "doc": ""
+   },
+   {
+    "kind": "function",
+    "name": "input_released",
+    "module": "std::keyboard",
+    "pub": true,
+    "owner": "",
+    "signature": "pub fun input_released(name: str) -> bool",
+    "params": [
+     "name: str"
+    ],
+    "returns": "bool",
+    "doc": ""
+   },
+   {
+    "kind": "function",
+    "name": "axis",
+    "module": "std::keyboard",
+    "pub": true,
+    "owner": "",
+    "signature": "pub fun axis(neg: str, pos: str) -> f64",
+    "params": [
+     "neg: str",
+     "pos: str"
+    ],
+    "returns": "f64",
+    "doc": ""
+   },
+   {
+    "kind": "function",
     "name": "read_key",
     "module": "std::keyboard",
     "pub": true,
@@ -4156,6 +4602,616 @@
     "signature": "pub fun read_key() -> Key",
     "params": [],
     "returns": "Key",
+    "doc": ""
+   },
+   {
+    "kind": "function",
+    "name": "key_from_code",
+    "module": "std::keyboard",
+    "pub": true,
+    "owner": "",
+    "signature": "pub fun key_from_code(code: u32) -> Key",
+    "params": [
+     "code: u32"
+    ],
+    "returns": "Key",
+    "doc": ""
+   }
+  ],
+  "log": [
+   {
+    "kind": "const",
+    "name": "TRACE",
+    "module": "std::log",
+    "pub": true,
+    "owner": "",
+    "signature": "const TRACE: i32",
+    "returns": "i32",
+    "doc": ""
+   },
+   {
+    "kind": "const",
+    "name": "DEBUG",
+    "module": "std::log",
+    "pub": true,
+    "owner": "",
+    "signature": "const DEBUG: i32",
+    "returns": "i32",
+    "doc": ""
+   },
+   {
+    "kind": "const",
+    "name": "INFO",
+    "module": "std::log",
+    "pub": true,
+    "owner": "",
+    "signature": "const INFO: i32",
+    "returns": "i32",
+    "doc": ""
+   },
+   {
+    "kind": "const",
+    "name": "WARN",
+    "module": "std::log",
+    "pub": true,
+    "owner": "",
+    "signature": "const WARN: i32",
+    "returns": "i32",
+    "doc": ""
+   },
+   {
+    "kind": "const",
+    "name": "ERROR",
+    "module": "std::log",
+    "pub": true,
+    "owner": "",
+    "signature": "const ERROR: i32",
+    "returns": "i32",
+    "doc": ""
+   },
+   {
+    "kind": "const",
+    "name": "OFF",
+    "module": "std::log",
+    "pub": true,
+    "owner": "",
+    "signature": "const OFF: i32",
+    "returns": "i32",
+    "doc": ""
+   },
+   {
+    "kind": "struct",
+    "name": "Logger",
+    "module": "std::log",
+    "pub": true,
+    "doc": "",
+    "signature": "struct Logger"
+   },
+   {
+    "kind": "field",
+    "name": "name",
+    "module": "std::log",
+    "owner": "Logger",
+    "pub": true,
+    "returns": "String",
+    "signature": "name: String",
+    "doc": ""
+   },
+   {
+    "kind": "field",
+    "name": "min_level",
+    "module": "std::log",
+    "owner": "Logger",
+    "pub": true,
+    "returns": "i32",
+    "signature": "min_level: i32",
+    "doc": ""
+   },
+   {
+    "kind": "field",
+    "name": "use_color",
+    "module": "std::log",
+    "owner": "Logger",
+    "pub": true,
+    "returns": "bool",
+    "signature": "use_color: bool",
+    "doc": ""
+   },
+   {
+    "kind": "field",
+    "name": "show_time",
+    "module": "std::log",
+    "owner": "Logger",
+    "pub": true,
+    "returns": "bool",
+    "signature": "show_time: bool",
+    "doc": ""
+   },
+   {
+    "kind": "function",
+    "name": "level_name",
+    "module": "std::log",
+    "pub": true,
+    "owner": "",
+    "signature": "pub fun level_name(level: i32) -> String",
+    "params": [
+     "level: i32"
+    ],
+    "returns": "String",
+    "doc": ""
+   },
+   {
+    "kind": "associated",
+    "name": "new",
+    "module": "std::log",
+    "pub": true,
+    "owner": "Logger",
+    "signature": "pub fun new(name: str) -> Logger",
+    "params": [
+     "name: str"
+    ],
+    "returns": "Logger",
+    "doc": ""
+   },
+   {
+    "kind": "associated",
+    "name": "with_level",
+    "module": "std::log",
+    "pub": true,
+    "owner": "Logger",
+    "signature": "pub fun with_level(name: str, min_level: i32) -> Logger",
+    "params": [
+     "name: str",
+     "min_level: i32"
+    ],
+    "returns": "Logger",
+    "doc": ""
+   },
+   {
+    "kind": "method",
+    "name": "set_level",
+    "module": "std::log",
+    "pub": true,
+    "owner": "Logger",
+    "signature": "pub fun set_level(mut self, level: i32)",
+    "params": [
+     "level: i32"
+    ],
+    "returns": "",
+    "doc": ""
+   },
+   {
+    "kind": "method",
+    "name": "set_color",
+    "module": "std::log",
+    "pub": true,
+    "owner": "Logger",
+    "signature": "pub fun set_color(mut self, enabled: bool)",
+    "params": [
+     "enabled: bool"
+    ],
+    "returns": "",
+    "doc": ""
+   },
+   {
+    "kind": "method",
+    "name": "set_time",
+    "module": "std::log",
+    "pub": true,
+    "owner": "Logger",
+    "signature": "pub fun set_time(mut self, enabled: bool)",
+    "params": [
+     "enabled: bool"
+    ],
+    "returns": "",
+    "doc": ""
+   },
+   {
+    "kind": "method",
+    "name": "format_line",
+    "module": "std::log",
+    "pub": true,
+    "owner": "Logger",
+    "signature": "pub fun format_line(self, level: i32, msg: str) -> String",
+    "params": [
+     "level: i32",
+     "msg: str"
+    ],
+    "returns": "String",
+    "doc": ""
+   },
+   {
+    "kind": "method",
+    "name": "log",
+    "module": "std::log",
+    "pub": true,
+    "owner": "Logger",
+    "signature": "pub fun log(self, level: i32, msg: str)",
+    "params": [
+     "level: i32",
+     "msg: str"
+    ],
+    "returns": "",
+    "doc": ""
+   },
+   {
+    "kind": "method",
+    "name": "trace",
+    "module": "std::log",
+    "pub": true,
+    "owner": "Logger",
+    "signature": "pub fun trace(self, msg: str)",
+    "params": [
+     "msg: str"
+    ],
+    "returns": "",
+    "doc": ""
+   },
+   {
+    "kind": "method",
+    "name": "debug",
+    "module": "std::log",
+    "pub": true,
+    "owner": "Logger",
+    "signature": "pub fun debug(self, msg: str)",
+    "params": [
+     "msg: str"
+    ],
+    "returns": "",
+    "doc": ""
+   },
+   {
+    "kind": "method",
+    "name": "info",
+    "module": "std::log",
+    "pub": true,
+    "owner": "Logger",
+    "signature": "pub fun info(self, msg: str)",
+    "params": [
+     "msg: str"
+    ],
+    "returns": "",
+    "doc": ""
+   },
+   {
+    "kind": "method",
+    "name": "warn",
+    "module": "std::log",
+    "pub": true,
+    "owner": "Logger",
+    "signature": "pub fun warn(self, msg: str)",
+    "params": [
+     "msg: str"
+    ],
+    "returns": "",
+    "doc": ""
+   },
+   {
+    "kind": "method",
+    "name": "error",
+    "module": "std::log",
+    "pub": true,
+    "owner": "Logger",
+    "signature": "pub fun error(self, msg: str)",
+    "params": [
+     "msg: str"
+    ],
+    "returns": "",
+    "doc": ""
+   },
+   {
+    "kind": "function",
+    "name": "debug",
+    "module": "std::log",
+    "pub": true,
+    "owner": "",
+    "signature": "pub fun debug(msg: str)",
+    "params": [
+     "msg: str"
+    ],
+    "returns": "",
+    "doc": ""
+   },
+   {
+    "kind": "function",
+    "name": "info",
+    "module": "std::log",
+    "pub": true,
+    "owner": "",
+    "signature": "pub fun info(msg: str)",
+    "params": [
+     "msg: str"
+    ],
+    "returns": "",
+    "doc": ""
+   },
+   {
+    "kind": "function",
+    "name": "warn",
+    "module": "std::log",
+    "pub": true,
+    "owner": "",
+    "signature": "pub fun warn(msg: str)",
+    "params": [
+     "msg: str"
+    ],
+    "returns": "",
+    "doc": ""
+   },
+   {
+    "kind": "function",
+    "name": "error",
+    "module": "std::log",
+    "pub": true,
+    "owner": "",
+    "signature": "pub fun error(msg: str)",
+    "params": [
+     "msg: str"
+    ],
+    "returns": "",
+    "doc": ""
+   }
+  ],
+  "map": [
+   {
+    "kind": "struct",
+    "name": "StringMap",
+    "module": "std::map",
+    "pub": true,
+    "doc": "",
+    "signature": "struct StringMap"
+   },
+   {
+    "kind": "associated",
+    "name": "with_capacity",
+    "module": "std::map",
+    "pub": true,
+    "owner": "StringMap",
+    "signature": "pub fun with_capacity(min_cap: u64) -> StringMap",
+    "params": [
+     "min_cap: u64"
+    ],
+    "returns": "StringMap",
+    "doc": ""
+   },
+   {
+    "kind": "associated",
+    "name": "new",
+    "module": "std::map",
+    "pub": true,
+    "owner": "StringMap",
+    "signature": "pub fun new() -> StringMap",
+    "params": [],
+    "returns": "StringMap",
+    "doc": ""
+   },
+   {
+    "kind": "method",
+    "name": "len",
+    "module": "std::map",
+    "pub": true,
+    "owner": "StringMap",
+    "signature": "pub fun len(self) -> u64",
+    "params": [],
+    "returns": "u64",
+    "doc": ""
+   },
+   {
+    "kind": "method",
+    "name": "is_empty",
+    "module": "std::map",
+    "pub": true,
+    "owner": "StringMap",
+    "signature": "pub fun is_empty(self) -> bool",
+    "params": [],
+    "returns": "bool",
+    "doc": ""
+   },
+   {
+    "kind": "method",
+    "name": "set",
+    "module": "std::map",
+    "pub": true,
+    "owner": "StringMap",
+    "signature": "pub fun set(mut self, key: String, value: String)",
+    "params": [
+     "key: String",
+     "value: String"
+    ],
+    "returns": "",
+    "doc": ""
+   },
+   {
+    "kind": "method",
+    "name": "has",
+    "module": "std::map",
+    "pub": true,
+    "owner": "StringMap",
+    "signature": "pub fun has(self, key: String) -> bool",
+    "params": [
+     "key: String"
+    ],
+    "returns": "bool",
+    "doc": ""
+   },
+   {
+    "kind": "method",
+    "name": "get",
+    "module": "std::map",
+    "pub": true,
+    "owner": "StringMap",
+    "signature": "pub fun get(self, key: String) -> Option<String>",
+    "params": [
+     "key: String"
+    ],
+    "returns": "Option<String>",
+    "doc": ""
+   },
+   {
+    "kind": "method",
+    "name": "get_or",
+    "module": "std::map",
+    "pub": true,
+    "owner": "StringMap",
+    "signature": "pub fun get_or(self, key: String, fallback: String) -> String",
+    "params": [
+     "key: String",
+     "fallback: String"
+    ],
+    "returns": "String",
+    "doc": ""
+   },
+   {
+    "kind": "method",
+    "name": "remove",
+    "module": "std::map",
+    "pub": true,
+    "owner": "StringMap",
+    "signature": "pub fun remove(mut self, key: String) -> bool",
+    "params": [
+     "key: String"
+    ],
+    "returns": "bool",
+    "doc": ""
+   },
+   {
+    "kind": "method",
+    "name": "keys",
+    "module": "std::map",
+    "pub": true,
+    "owner": "StringMap",
+    "signature": "pub fun keys(self) -> Vec<String>",
+    "params": [],
+    "returns": "Vec<String>",
+    "doc": ""
+   },
+   {
+    "kind": "method",
+    "name": "clear",
+    "module": "std::map",
+    "pub": true,
+    "owner": "StringMap",
+    "signature": "pub fun clear(mut self)",
+    "params": [],
+    "returns": "",
+    "doc": ""
+   },
+   {
+    "kind": "struct",
+    "name": "IntMap",
+    "module": "std::map",
+    "pub": true,
+    "doc": "",
+    "signature": "struct IntMap"
+   },
+   {
+    "kind": "associated",
+    "name": "with_capacity",
+    "module": "std::map",
+    "pub": true,
+    "owner": "IntMap",
+    "signature": "pub fun with_capacity(min_cap: u64) -> IntMap",
+    "params": [
+     "min_cap: u64"
+    ],
+    "returns": "IntMap",
+    "doc": ""
+   },
+   {
+    "kind": "associated",
+    "name": "new",
+    "module": "std::map",
+    "pub": true,
+    "owner": "IntMap",
+    "signature": "pub fun new() -> IntMap",
+    "params": [],
+    "returns": "IntMap",
+    "doc": ""
+   },
+   {
+    "kind": "method",
+    "name": "len",
+    "module": "std::map",
+    "pub": true,
+    "owner": "IntMap",
+    "signature": "pub fun len(self) -> u64",
+    "params": [],
+    "returns": "u64",
+    "doc": ""
+   },
+   {
+    "kind": "method",
+    "name": "is_empty",
+    "module": "std::map",
+    "pub": true,
+    "owner": "IntMap",
+    "signature": "pub fun is_empty(self) -> bool",
+    "params": [],
+    "returns": "bool",
+    "doc": ""
+   },
+   {
+    "kind": "method",
+    "name": "set",
+    "module": "std::map",
+    "pub": true,
+    "owner": "IntMap",
+    "signature": "pub fun set(mut self, key: i64, value: i64)",
+    "params": [
+     "key: i64",
+     "value: i64"
+    ],
+    "returns": "",
+    "doc": ""
+   },
+   {
+    "kind": "method",
+    "name": "has",
+    "module": "std::map",
+    "pub": true,
+    "owner": "IntMap",
+    "signature": "pub fun has(self, key: i64) -> bool",
+    "params": [
+     "key: i64"
+    ],
+    "returns": "bool",
+    "doc": ""
+   },
+   {
+    "kind": "method",
+    "name": "get",
+    "module": "std::map",
+    "pub": true,
+    "owner": "IntMap",
+    "signature": "pub fun get(self, key: i64) -> Option<i64>",
+    "params": [
+     "key: i64"
+    ],
+    "returns": "Option<i64>",
+    "doc": ""
+   },
+   {
+    "kind": "method",
+    "name": "remove",
+    "module": "std::map",
+    "pub": true,
+    "owner": "IntMap",
+    "signature": "pub fun remove(mut self, key: i64) -> bool",
+    "params": [
+     "key: i64"
+    ],
+    "returns": "bool",
+    "doc": ""
+   },
+   {
+    "kind": "method",
+    "name": "clear",
+    "module": "std::map",
+    "pub": true,
+    "owner": "IntMap",
+    "signature": "pub fun clear(mut self)",
+    "params": [],
+    "returns": "",
     "doc": ""
    }
   ],
@@ -4383,6 +5439,194 @@
      "max_value: f64"
     ],
     "returns": "f64",
+    "doc": ""
+   },
+   {
+    "kind": "const",
+    "name": "PI",
+    "module": "std::math",
+    "pub": true,
+    "owner": "",
+    "signature": "const PI: f64",
+    "returns": "f64",
+    "doc": ""
+   },
+   {
+    "kind": "const",
+    "name": "TAU",
+    "module": "std::math",
+    "pub": true,
+    "owner": "",
+    "signature": "const TAU: f64",
+    "returns": "f64",
+    "doc": ""
+   },
+   {
+    "kind": "function",
+    "name": "lerp",
+    "module": "std::math",
+    "pub": true,
+    "owner": "",
+    "signature": "pub fun lerp(a: f64, b: f64, t: f64) -> f64",
+    "params": [
+     "a: f64",
+     "b: f64",
+     "t: f64"
+    ],
+    "returns": "f64",
+    "doc": ""
+   },
+   {
+    "kind": "function",
+    "name": "smoothstep",
+    "module": "std::math",
+    "pub": true,
+    "owner": "",
+    "signature": "pub fun smoothstep(edge0: f64, edge1: f64, x: f64) -> f64",
+    "params": [
+     "edge0: f64",
+     "edge1: f64",
+     "x: f64"
+    ],
+    "returns": "f64",
+    "doc": ""
+   },
+   {
+    "kind": "function",
+    "name": "deg_to_rad",
+    "module": "std::math",
+    "pub": true,
+    "owner": "",
+    "signature": "pub fun deg_to_rad(deg: f64) -> f64",
+    "params": [
+     "deg: f64"
+    ],
+    "returns": "f64",
+    "doc": ""
+   },
+   {
+    "kind": "function",
+    "name": "rad_to_deg",
+    "module": "std::math",
+    "pub": true,
+    "owner": "",
+    "signature": "pub fun rad_to_deg(rad: f64) -> f64",
+    "params": [
+     "rad: f64"
+    ],
+    "returns": "f64",
+    "doc": ""
+   },
+   {
+    "kind": "function",
+    "name": "abs_i32",
+    "module": "std::math",
+    "pub": true,
+    "owner": "",
+    "signature": "pub fun abs_i32(v: i32) -> i32",
+    "params": [
+     "v: i32"
+    ],
+    "returns": "i32",
+    "doc": ""
+   },
+   {
+    "kind": "function",
+    "name": "min_i32",
+    "module": "std::math",
+    "pub": true,
+    "owner": "",
+    "signature": "pub fun min_i32(a: i32, b: i32) -> i32",
+    "params": [
+     "a: i32",
+     "b: i32"
+    ],
+    "returns": "i32",
+    "doc": ""
+   },
+   {
+    "kind": "function",
+    "name": "max_i32",
+    "module": "std::math",
+    "pub": true,
+    "owner": "",
+    "signature": "pub fun max_i32(a: i32, b: i32) -> i32",
+    "params": [
+     "a: i32",
+     "b: i32"
+    ],
+    "returns": "i32",
+    "doc": ""
+   },
+   {
+    "kind": "function",
+    "name": "clamp_i32",
+    "module": "std::math",
+    "pub": true,
+    "owner": "",
+    "signature": "pub fun clamp_i32(v: i32, lo: i32, hi: i32) -> i32",
+    "params": [
+     "v: i32",
+     "lo: i32",
+     "hi: i32"
+    ],
+    "returns": "i32",
+    "doc": ""
+   },
+   {
+    "kind": "function",
+    "name": "abs_i64",
+    "module": "std::math",
+    "pub": true,
+    "owner": "",
+    "signature": "pub fun abs_i64(v: i64) -> i64",
+    "params": [
+     "v: i64"
+    ],
+    "returns": "i64",
+    "doc": ""
+   },
+   {
+    "kind": "function",
+    "name": "min_i64",
+    "module": "std::math",
+    "pub": true,
+    "owner": "",
+    "signature": "pub fun min_i64(a: i64, b: i64) -> i64",
+    "params": [
+     "a: i64",
+     "b: i64"
+    ],
+    "returns": "i64",
+    "doc": ""
+   },
+   {
+    "kind": "function",
+    "name": "max_i64",
+    "module": "std::math",
+    "pub": true,
+    "owner": "",
+    "signature": "pub fun max_i64(a: i64, b: i64) -> i64",
+    "params": [
+     "a: i64",
+     "b: i64"
+    ],
+    "returns": "i64",
+    "doc": ""
+   },
+   {
+    "kind": "function",
+    "name": "clamp_i64",
+    "module": "std::math",
+    "pub": true,
+    "owner": "",
+    "signature": "pub fun clamp_i64(v: i64, lo: i64, hi: i64) -> i64",
+    "params": [
+     "v: i64",
+     "lo: i64",
+     "hi: i64"
+    ],
+    "returns": "i64",
     "doc": ""
    }
   ],
@@ -7767,6 +9011,100 @@
     "doc": ""
    }
   ],
+  "noise": [
+   {
+    "kind": "function",
+    "name": "hash2d",
+    "module": "std::noise",
+    "pub": true,
+    "owner": "",
+    "signature": "pub fun hash2d(x: i32, z: i32, seed: u32) -> u32",
+    "params": [
+     "x: i32",
+     "z: i32",
+     "seed: u32"
+    ],
+    "returns": "u32",
+    "doc": ""
+   },
+   {
+    "kind": "function",
+    "name": "hash3d",
+    "module": "std::noise",
+    "pub": true,
+    "owner": "",
+    "signature": "pub fun hash3d(x: i32, y: i32, z: i32, seed: u32) -> u32",
+    "params": [
+     "x: i32",
+     "y: i32",
+     "z: i32",
+     "seed: u32"
+    ],
+    "returns": "u32",
+    "doc": ""
+   },
+   {
+    "kind": "function",
+    "name": "hash2d_f32",
+    "module": "std::noise",
+    "pub": true,
+    "owner": "",
+    "signature": "pub fun hash2d_f32(x: i32, z: i32, seed: u32) -> f32",
+    "params": [
+     "x: i32",
+     "z: i32",
+     "seed: u32"
+    ],
+    "returns": "f32",
+    "doc": ""
+   },
+   {
+    "kind": "function",
+    "name": "hash2d_f64",
+    "module": "std::noise",
+    "pub": true,
+    "owner": "",
+    "signature": "pub fun hash2d_f64(x: i32, z: i32, seed: u32) -> f64",
+    "params": [
+     "x: i32",
+     "z: i32",
+     "seed: u32"
+    ],
+    "returns": "f64",
+    "doc": ""
+   },
+   {
+    "kind": "function",
+    "name": "value_noise2d",
+    "module": "std::noise",
+    "pub": true,
+    "owner": "",
+    "signature": "pub fun value_noise2d(x: f64, z: f64, seed: u32) -> f64",
+    "params": [
+     "x: f64",
+     "z: f64",
+     "seed: u32"
+    ],
+    "returns": "f64",
+    "doc": ""
+   },
+   {
+    "kind": "function",
+    "name": "fbm2d",
+    "module": "std::noise",
+    "pub": true,
+    "owner": "",
+    "signature": "pub fun fbm2d(x: f64, z: f64, seed: u32, octaves: i32) -> f64",
+    "params": [
+     "x: f64",
+     "z: f64",
+     "seed: u32",
+     "octaves: i32"
+    ],
+    "returns": "f64",
+    "doc": ""
+   }
+  ],
   "option": [],
   "overflow": [
    {
@@ -9359,6 +10697,37 @@
      "probability: f64"
     ],
     "returns": "bool",
+    "doc": ""
+   },
+   {
+    "kind": "function",
+    "name": "hash2d",
+    "module": "std::rng",
+    "pub": true,
+    "owner": "",
+    "signature": "pub fun hash2d(x: i32, z: i32, seed: u32) -> u32",
+    "params": [
+     "x: i32",
+     "z: i32",
+     "seed: u32"
+    ],
+    "returns": "u32",
+    "doc": ""
+   },
+   {
+    "kind": "function",
+    "name": "hash3d",
+    "module": "std::rng",
+    "pub": true,
+    "owner": "",
+    "signature": "pub fun hash3d(x: i32, y: i32, z: i32, seed: u32) -> u32",
+    "params": [
+     "x: i32",
+     "y: i32",
+     "z: i32",
+     "seed: u32"
+    ],
+    "returns": "u32",
     "doc": ""
    }
   ],
@@ -16383,6 +17752,373 @@
     "params": [],
     "returns": "f64",
     "doc": ""
+   }
+  ],
+  "uuid": [
+   {
+    "kind": "struct",
+    "name": "Uuid",
+    "module": "std::uuid",
+    "pub": true,
+    "doc": "",
+    "signature": "struct Uuid"
+   },
+   {
+    "kind": "field",
+    "name": "hi",
+    "module": "std::uuid",
+    "owner": "Uuid",
+    "pub": true,
+    "returns": "u64",
+    "signature": "hi: u64",
+    "doc": ""
+   },
+   {
+    "kind": "field",
+    "name": "lo",
+    "module": "std::uuid",
+    "owner": "Uuid",
+    "pub": true,
+    "returns": "u64",
+    "signature": "lo: u64",
+    "doc": ""
+   },
+   {
+    "kind": "associated",
+    "name": "nil",
+    "module": "std::uuid",
+    "pub": true,
+    "owner": "Uuid",
+    "signature": "pub fun nil() -> Uuid",
+    "params": [],
+    "returns": "Uuid",
+    "doc": ""
+   },
+   {
+    "kind": "associated",
+    "name": "from_u64",
+    "module": "std::uuid",
+    "pub": true,
+    "owner": "Uuid",
+    "signature": "pub fun from_u64(hi: u64, lo: u64) -> Uuid",
+    "params": [
+     "hi: u64",
+     "lo: u64"
+    ],
+    "returns": "Uuid",
+    "doc": ""
+   },
+   {
+    "kind": "associated",
+    "name": "from_seed",
+    "module": "std::uuid",
+    "pub": true,
+    "owner": "Uuid",
+    "signature": "pub fun from_seed(seed: u64) -> Uuid",
+    "params": [
+     "seed: u64"
+    ],
+    "returns": "Uuid",
+    "doc": ""
+   },
+   {
+    "kind": "associated",
+    "name": "v4",
+    "module": "std::uuid",
+    "pub": true,
+    "owner": "Uuid",
+    "signature": "pub fun v4() -> Uuid",
+    "params": [],
+    "returns": "Uuid",
+    "doc": ""
+   },
+   {
+    "kind": "associated",
+    "name": "parse",
+    "module": "std::uuid",
+    "pub": true,
+    "owner": "Uuid",
+    "signature": "pub fun parse(text: str) -> Option<Uuid>",
+    "params": [
+     "text: str"
+    ],
+    "returns": "Option<Uuid>",
+    "doc": ""
+   },
+   {
+    "kind": "associated",
+    "name": "is_valid",
+    "module": "std::uuid",
+    "pub": true,
+    "owner": "Uuid",
+    "signature": "pub fun is_valid(text: str) -> bool",
+    "params": [
+     "text: str"
+    ],
+    "returns": "bool",
+    "doc": ""
+   },
+   {
+    "kind": "method",
+    "name": "to_string",
+    "module": "std::uuid",
+    "pub": true,
+    "owner": "Uuid",
+    "signature": "pub fun to_string(self) -> String",
+    "params": [],
+    "returns": "String",
+    "doc": ""
+   },
+   {
+    "kind": "method",
+    "name": "is_nil",
+    "module": "std::uuid",
+    "pub": true,
+    "owner": "Uuid",
+    "signature": "pub fun is_nil(self) -> bool",
+    "params": [],
+    "returns": "bool",
+    "doc": ""
+   },
+   {
+    "kind": "method",
+    "name": "equals",
+    "module": "std::uuid",
+    "pub": true,
+    "owner": "Uuid",
+    "signature": "pub fun equals(self, other: Uuid) -> bool",
+    "params": [
+     "other: Uuid"
+    ],
+    "returns": "bool",
+    "doc": ""
+   }
+  ],
+  "window": [
+   {
+    "kind": "struct",
+    "name": "Window",
+    "module": "std::window",
+    "pub": true,
+    "doc": "",
+    "signature": "struct Window"
+   },
+   {
+    "kind": "field",
+    "name": "width",
+    "module": "std::window",
+    "owner": "Window",
+    "pub": true,
+    "returns": "u32",
+    "signature": "width: u32",
+    "doc": ""
+   },
+   {
+    "kind": "field",
+    "name": "height",
+    "module": "std::window",
+    "owner": "Window",
+    "pub": true,
+    "returns": "u32",
+    "signature": "height: u32",
+    "doc": ""
+   },
+   {
+    "kind": "field",
+    "name": "last_char",
+    "module": "std::window",
+    "owner": "Window",
+    "pub": true,
+    "returns": "u32",
+    "signature": "last_char: u32",
+    "doc": ""
+   },
+   {
+    "kind": "field",
+    "name": "last_wheel",
+    "module": "std::window",
+    "owner": "Window",
+    "pub": true,
+    "returns": "i32",
+    "signature": "last_wheel: i32",
+    "doc": ""
+   },
+   {
+    "kind": "function",
+    "name": "open",
+    "module": "std::window",
+    "pub": true,
+    "owner": "",
+    "signature": "pub fun open(title: str, width: u32, height: u32) -> Window",
+    "params": [
+     "title: str",
+     "width: u32",
+     "height: u32"
+    ],
+    "returns": "Window",
+    "doc": ""
+   },
+   {
+    "kind": "method",
+    "name": "is_open",
+    "module": "std::window",
+    "pub": true,
+    "owner": "Window",
+    "signature": "pub fun is_open(self) -> bool",
+    "params": [],
+    "returns": "bool",
+    "doc": "True when the window is connected and not closed yet."
+   },
+   {
+    "kind": "method",
+    "name": "poll_event",
+    "module": "std::window",
+    "pub": true,
+    "owner": "Window",
+    "signature": "pub fun poll_event(mut self) -> u32",
+    "params": [],
+    "returns": "u32",
+    "doc": "One pending event, consumed: 0 = none, 1 = key press (`last_char` set),\n2 = wheel (`last_wheel` set to +1/-1 per notch), 3 = resized (`width`/\n`height` updated), 4 = destroyed (stays 4 afterwards), 5 = other."
+   },
+   {
+    "kind": "method",
+    "name": "closed",
+    "module": "std::window",
+    "pub": true,
+    "owner": "Window",
+    "signature": "pub fun closed(mut self) -> bool",
+    "params": [],
+    "returns": "bool",
+    "doc": "Drains the pending events; true once the window went away, and stays true."
+   },
+   {
+    "kind": "method",
+    "name": "key_pressed",
+    "module": "std::window",
+    "pub": true,
+    "owner": "Window",
+    "signature": "pub fun key_pressed(mut self) -> bool",
+    "params": [],
+    "returns": "bool",
+    "doc": "Drains the pending events; true when a key was pressed since the last call."
+   },
+   {
+    "kind": "method",
+    "name": "wait_key",
+    "module": "std::window",
+    "pub": true,
+    "owner": "Window",
+    "signature": "pub fun wait_key(mut self) -> bool",
+    "params": [],
+    "returns": "bool",
+    "doc": "Blocks until a key is pressed (true) or the window is destroyed (false)."
+   },
+   {
+    "kind": "method",
+    "name": "set_size",
+    "module": "std::window",
+    "pub": true,
+    "owner": "Window",
+    "signature": "pub fun set_size(mut self, width: u32, height: u32)",
+    "params": [
+     "width: u32",
+     "height: u32"
+    ],
+    "returns": "",
+    "doc": "Sets the client size (the frame size on Win32, without borders)."
+   },
+   {
+    "kind": "method",
+    "name": "maximize_window",
+    "module": "std::window",
+    "pub": true,
+    "owner": "Window",
+    "signature": "pub fun maximize_window(mut self)",
+    "params": [],
+    "returns": "",
+    "doc": ""
+   },
+   {
+    "kind": "method",
+    "name": "native_handle",
+    "module": "std::window",
+    "pub": true,
+    "owner": "Window",
+    "signature": "pub fun native_handle(self) -> *u8",
+    "params": [],
+    "returns": "*u8",
+    "doc": "The native window handle: the X11 Window id on X11, the HWND on Win32."
+   },
+   {
+    "kind": "method",
+    "name": "has_focus",
+    "module": "std::window",
+    "pub": true,
+    "owner": "Window",
+    "signature": "pub fun has_focus(self) -> bool",
+    "params": [],
+    "returns": "bool",
+    "doc": ""
+   },
+   {
+    "kind": "method",
+    "name": "mouse_pos",
+    "module": "std::window",
+    "pub": true,
+    "owner": "Window",
+    "signature": "pub fun mouse_pos(self, out_x: &mut i32, out_y: &mut i32)",
+    "params": [
+     "out_x: &mut i32",
+     "out_y: &mut i32"
+    ],
+    "returns": "",
+    "doc": "The pointer position relative to the window's client area."
+   },
+   {
+    "kind": "method",
+    "name": "mouse_buttons",
+    "module": "std::window",
+    "pub": true,
+    "owner": "Window",
+    "signature": "pub fun mouse_buttons(self) -> u32",
+    "params": [],
+    "returns": "u32",
+    "doc": "Mouse buttons held: bit 0 left, bit 1 right, bit 2 middle."
+   },
+   {
+    "kind": "method",
+    "name": "keys_snapshot",
+    "module": "std::window",
+    "pub": true,
+    "owner": "Window",
+    "signature": "pub fun keys_snapshot(mut self) -> Vec<bool>",
+    "params": [],
+    "returns": "Vec<bool>",
+    "doc": "The held state of virtual keys 0..255 (Win32 codes on both backends)."
+   },
+   {
+    "kind": "method",
+    "name": "present_pixels",
+    "module": "std::window",
+    "pub": true,
+    "owner": "Window",
+    "signature": "pub fun present_pixels(mut self, pixels: *u8)",
+    "params": [
+     "pixels: *u8"
+    ],
+    "returns": "",
+    "doc": "Shows a top-down 32-bit pixel buffer (`width` x `height`, ARGB words).\nThe buffer must be a heap allocation in natural order (as canvas\nframebuffers are); a Ryn array's raw pointer walks it backwards."
+   },
+   {
+    "kind": "method",
+    "name": "close",
+    "module": "std::window",
+    "pub": true,
+    "owner": "Window",
+    "signature": "pub fun close(mut self)",
+    "params": [],
+    "returns": "",
+    "doc": "Destroys the window and closes the display. Idempotent; dropping an\nalready-closed window does nothing."
    }
   ]
  }
