@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.2
+## 0.2.0
 
 - Ryn icon (from ryn-lang.xyz) for the extension and for the `ryn` language, plus a **Ryn** file
   icon theme so `.ryn` files show the Ryn icon in the Explorer (select it under
