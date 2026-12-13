@@ -4,6 +4,8 @@ Language support for [Ryn](https://ryn-lang.xyz) and the Rynix library.
 
 ## Features
 
+- **Ryn icon** for the extension and `.ryn` files: pick the **Ryn** theme under
+  Preferences: File Icon Theme to see the Ryn icon next to `.ryn` files in the Explorer.
 - **Syntax highlighting** for keywords (`fun`, `when`, `choose`, `extend`, ...),
   primitive and built-in types, nested `/* */` comments, `#[...]` attributes,
   string interpolation (`"{player.health}"`), `0x`/`0b` literals, duration

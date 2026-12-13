@@ -1,0 +1,13 @@
+{
+  "iconDefinitions": {
+    "ryn_file": {
+      "iconPath": "./icon.png"
+    }
+  },
+  "fileExtensions": {
+    "ryn": "ryn_file"
+  },
+  "languageIds": {
+    "ryn": "ryn_file"
+  }
+}
