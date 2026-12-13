@@ -23,6 +23,49 @@ const BUILTIN_FUNCTIONS = [
   { name: 'pointer_is_null', signature: 'pointer_is_null(pointer: *u8) -> bool', doc: 'True for a null raw pointer.' },
 ];
 
+// `Vec<T>` methods the compiler builds in (not stdlib `extend` blocks), including the
+// combinators whose lambda argument is applied in the caller and may capture locals.
+const vecMethod = (name, params, returns, doc, signature) => ({ name, kind: 'method', owner: 'Vec', pub: true, params: params || [], returns: returns || '', doc, signature });
+const BUILTIN_METHODS = [
+  vecMethod('len', [], 'u64', 'Number of elements.', 'fun len(self) -> u64'),
+  vecMethod('is_empty', [], 'bool', 'True when there are no elements.', 'fun is_empty(self) -> bool'),
+  vecMethod('capacity', [], 'u64', 'Allocated capacity.', 'fun capacity(self) -> u64'),
+  vecMethod('push', ['value: T'], '', 'Appends a value.', 'fun push(mut self, value: T)'),
+  vecMethod('pop', [], 'Option<T>', 'Removes and returns the last element.', 'fun pop(mut self) -> Option<T>'),
+  vecMethod('get', ['index: u64'], 'Option<T>', 'Element at index, or None.', 'fun get(self, index: u64) -> Option<T>'),
+  vecMethod('first', [], 'Option<T>', 'First element, or None.', 'fun first(self) -> Option<T>'),
+  vecMethod('last', [], 'Option<T>', 'Last element, or None.', 'fun last(self) -> Option<T>'),
+  vecMethod('set', ['index: u64', 'value: T'], '', 'Replaces the element at index.', 'fun set(mut self, index: u64, value: T)'),
+  vecMethod('take', ['index: u64'], 'T', 'Removes and returns the element at index, shifting the rest left.', 'fun take(mut self, index: u64) -> T'),
+  vecMethod('insert', ['index: u64', 'value: T'], '', 'Inserts a value at index.', 'fun insert(mut self, index: u64, value: T)'),
+  vecMethod('remove', ['index: u64'], 'T', 'Removes and returns the element at index (swap-remove).', 'fun remove(mut self, index: u64) -> T'),
+  vecMethod('extract', ['index: u64'], 'T', 'Moves the element at index out.', 'fun extract(mut self, index: u64) -> T'),
+  vecMethod('index', ['index: u64'], 'T', 'Element at index (bounds-checked).', 'fun index(self, index: u64) -> T'),
+  vecMethod('clear', [], '', 'Drops all elements.', 'fun clear(mut self)'),
+  vecMethod('reserve', ['capacity: u64'], '', 'Ensures room for at least capacity elements.', 'fun reserve(mut self, capacity: u64)'),
+  vecMethod('contains', ['value: T'], 'bool', 'True when an equal element is present.', 'fun contains(self, value: T) -> bool'),
+  vecMethod('reverse', [], '', 'Reverses the elements in place.', 'fun reverse(mut self)'),
+  vecMethod('sort', [], '', 'Sorts in place (natural order).', 'fun sort(mut self)'),
+  vecMethod('clone', [], 'Vec<T>', 'Deep copy.', 'fun clone(self) -> Vec<T>'),
+  vecMethod('as_slice', [], 'Slice<T>', 'Read-only view of the elements.', 'fun as_slice(self) -> &[T]'),
+  vecMethod('map', ['f: fun(T) -> U'], 'Vec<U>', 'New Vec with f applied to each element. The lambda runs in the caller and may capture locals.', 'fun map<U>(self, f: fun(T) -> U) -> Vec<U>'),
+  vecMethod('filter', ['predicate: fun(T) -> bool'], 'Vec<T>', 'Elements for which the predicate holds.', 'fun filter(self, predicate: fun(T) -> bool) -> Vec<T>'),
+  vecMethod('fold', ['init: U', 'f: fun(U, T) -> U'], 'U', 'Left fold starting from init.', 'fun fold<U>(self, init: U, f: fun(U, T) -> U) -> U'),
+  vecMethod('for_each', ['f: fun(T)'], '', 'Calls f for each element, in order.', 'fun for_each(self, f: fun(T))'),
+  vecMethod('any', ['predicate: fun(T) -> bool'], 'bool', 'True if any element matches (short-circuits).', 'fun any(self, predicate: fun(T) -> bool) -> bool'),
+  vecMethod('all', ['predicate: fun(T) -> bool'], 'bool', 'True if every element matches (short-circuits).', 'fun all(self, predicate: fun(T) -> bool) -> bool'),
+  vecMethod('find', ['predicate: fun(T) -> bool'], 'Option<T>', 'First matching element, or None.', 'fun find(self, predicate: fun(T) -> bool) -> Option<T>'),
+  vecMethod('take_first', ['count: u64'], 'Vec<T>', 'A new Vec with the first count elements. (take(index) removes one element.)', 'fun take_first(self, count: u64) -> Vec<T>'),
+  vecMethod('skip', ['count: u64'], 'Vec<T>', 'A new Vec without the first count elements.', 'fun skip(self, count: u64) -> Vec<T>'),
+  vecMethod('take_while', ['predicate: fun(T) -> bool'], 'Vec<T>', 'Elements until the predicate first fails.', 'fun take_while(self, predicate: fun(T) -> bool) -> Vec<T>'),
+  vecMethod('enumerate', ['f: fun(u64, T) -> U'], 'Vec<U>', 'Maps each element together with its index from zero.', 'fun enumerate<U>(self, f: fun(u64, T) -> U) -> Vec<U>'),
+  vecMethod('zip', ['other: Vec<U>', 'f: fun(T, U) -> V'], 'Vec<V>', 'Combines pairs of elements up to the shorter Vec.', 'fun zip<U, V>(self, other: Vec<U>, f: fun(T, U) -> V) -> Vec<V>'),
+  vecMethod('sum', [], 'T', 'Sum of a numeric Vec (zero when empty).', 'fun sum(self) -> T'),
+  vecMethod('min_by', ['comparator: fun(T, T) -> bool'], 'Option<T>', 'Smallest element by comparator, or None when empty.', 'fun min_by(self, comparator: fun(T, T) -> bool) -> Option<T>'),
+  vecMethod('max_by', ['comparator: fun(T, T) -> bool'], 'Option<T>', 'Largest element by comparator, or None when empty.', 'fun max_by(self, comparator: fun(T, T) -> bool) -> Option<T>'),
+  vecMethod('sort_by', ['comparator: fun(T, T) -> bool'], 'Vec<T>', 'A copy sorted ascending by comparator (comparator(a, b) = a before b).', 'fun sort_by(self, comparator: fun(T, T) -> bool) -> Vec<T>'),
+];
+
 const IDENT = /[A-Za-z_][A-Za-z0-9_]*/;
 const isType = (name) => /^[A-Z]/.test(name) && /[a-z]/.test(name);
 
@@ -188,9 +231,11 @@ class Resolver {
         const members = this.index.membersOf(type.type, type.module)
           .filter((s) => s.kind === 'method' || s.kind === 'field')
           .filter((s) => s.pub || s.file === require('path').normalize(ctx.file));
-        if (members.length) return { kind: 'member', type: type.type, items: members };
+        const builtins = type.type === 'Vec' ? BUILTIN_METHODS : [];
+        const all = dedupe([...members, ...builtins]);
+        if (all.length) return { kind: 'member', type: type.type, items: all };
       }
-      return { kind: 'member', items: dedupe(this.index.allMethods()) };
+      return { kind: 'member', items: dedupe([...this.index.allMethods(), ...BUILTIN_METHODS]) };
     }
     const items = [];
     for (const k of KEYWORDS) items.push({ name: k, kind: 'keyword' });
@@ -238,8 +283,12 @@ class Resolver {
       if (type) {
         const hit = this.index.membersOf(type.type, type.module).find((s) => s.name === word.text);
         if (hit) return hit;
+        if (type.type === 'Vec') {
+          const builtin = BUILTIN_METHODS.find((s) => s.name === word.text);
+          if (builtin) return builtin;
+        }
       }
-      return this.index.allMethods().find((s) => s.name === word.text) || null;
+      return this.index.allMethods().find((s) => s.name === word.text) || BUILTIN_METHODS.find((s) => s.name === word.text) || null;
     }
     const own = ctx.symbols.find((s) => s.name === word.text && !s.owner);
     if (own) return own;
@@ -282,8 +331,12 @@ class Resolver {
       if (type) {
         const hit = this.index.membersOf(type.type, type.module).find((s) => s.name === name);
         if (hit) return hit;
+        if (type.type === 'Vec') {
+          const builtin = BUILTIN_METHODS.find((s) => s.name === name);
+          if (builtin) return builtin;
+        }
       }
-      return this.index.allMethods().find((s) => s.name === name) || null;
+      return this.index.allMethods().find((s) => s.name === name) || BUILTIN_METHODS.find((s) => s.name === name) || null;
     }
     if (colons > 0) {
       const name = callee.slice(colons + 2);
@@ -340,4 +393,4 @@ function dedupe(items) {
   });
 }
 
-module.exports = { Resolver, KEYWORDS, PRIMITIVES, BUILTIN_TYPES, typeOfText, splitChain };
+module.exports = { Resolver, KEYWORDS, PRIMITIVES, BUILTIN_TYPES, BUILTIN_METHODS, typeOfText, splitChain };

@@ -130,6 +130,10 @@
         {
           "match": "\\b(sizeof|alignof|offset_of|static_assert|comptime|field_count|variant_count|type_name|has_field|print|eprint|write|panic|assert|assert_message|exit|load_library|load_symbol|unload_library|pointer_is_null)\\b(?=\\s*\\()",
           "name": "support.function.builtin.ryn"
+        },
+        {
+          "match": "(?<=\\.)\\b(map|filter|fold|any|all|for_each|find|take_first|skip|take_while|enumerate|zip|sum|min_by|max_by|sort_by)\\b(?=\\s*\\()",
+          "name": "support.function.builtin.ryn"
         }
       ]
     },
@@ -176,8 +180,26 @@
       }
     },
     "calls": {
-      "match": "\\b([a-z_][A-Za-z0-9_]*)\\s*(?=\\()",
-      "captures": { "1": { "name": "entity.name.function.call.ryn" } }
+      "patterns": [
+        {
+          "match": "\\(\\s*([a-z_][A-Za-z0-9_]*(?:\\s*,\\s*[a-z_][A-Za-z0-9_]*)*)\\s*\\)\\s*(=>)",
+          "captures": {
+            "1": { "name": "variable.parameter.lambda.ryn" },
+            "2": { "name": "keyword.operator.arrow.ryn" }
+          }
+        },
+        {
+          "match": "\\b([a-z_][A-Za-z0-9_]*)\\s*(=>)",
+          "captures": {
+            "1": { "name": "variable.parameter.lambda.ryn" },
+            "2": { "name": "keyword.operator.arrow.ryn" }
+          }
+        },
+        {
+          "match": "\\b([a-z_][A-Za-z0-9_]*)\\s*(?=\\()",
+          "captures": { "1": { "name": "entity.name.function.call.ryn" } }
+        }
+      ]
     },
     "operators": {
       "patterns": [

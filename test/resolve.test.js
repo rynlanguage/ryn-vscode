@@ -84,4 +84,19 @@ check('std function signature', () => {
   const s = resolver.signatureAt(sctx, 3, '    time::sleep(');
   assert(s && /duration_ms/.test(s.symbol.signature));
 });
+check('Vec combinators are suggested after v.', () => {
+  const sctx = resolver.context(path.join(__dirname, 'scratch.ryn'), 'fun main() {\n    mut v: Vec<i32> = Vec()\n    v.\n}\n');
+  const r = resolver.complete(sctx, 2, '    v.');
+  for (const n of ['map', 'filter', 'fold', 'any', 'all', 'for_each', 'find', 'take_first', 'skip', 'take_while', 'enumerate', 'zip', 'sum', 'min_by', 'max_by', 'sort_by', 'push', 'len']) assert(names(r).includes(n), n);
+});
+check('signature help inside v.map(', () => {
+  const sctx = resolver.context(path.join(__dirname, 'scratch.ryn'), 'fun main() {\n    mut v: Vec<i32> = Vec()\n    w := v.map(x => x * 2)\n}\n');
+  const s = resolver.signatureAt(sctx, 2, '    w := v.map(');
+  assert(s && s.symbol.name === 'map' && /fun\(T\) -> U/.test(s.symbol.signature), s && s.symbol.signature);
+});
+check('hover on a combinator shows its signature', () => {
+  const sctx = resolver.context(path.join(__dirname, 'scratch.ryn'), 'fun main() {\n    mut v: Vec<i32> = Vec()\n    w := v.map(x => x)\n}\n');
+  const s = resolver.symbolAt(sctx, 2, '    w := v.map(x => x)'.indexOf('map') + 1);
+  assert(s && s.name === 'map' && s.owner === 'Vec' && /Vec<U>/.test(s.signature), s && s.signature);
+});
 console.log(`${passed} checks passed`);
