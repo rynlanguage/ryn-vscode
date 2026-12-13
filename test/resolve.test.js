@@ -99,4 +99,9 @@ check('hover on a combinator shows its signature', () => {
   const s = resolver.symbolAt(sctx, 2, '    w := v.map(x => x)'.indexOf('map') + 1);
   assert(s && s.name === 'map' && s.owner === 'Vec' && /Vec<U>/.test(s.signature), s && s.signature);
 });
+check('iterator adapters are suggested after it.', () => {
+  const sctx = resolver.context(path.join(__dirname, 'scratch.ryn'), 'fun main() {\n    mut v: Vec<i32> = Vec()\n    mut it := v.iter()\n    it.\n}\n');
+  const r = resolver.complete(sctx, 3, '    it.');
+  for (const n of ['next', 'collect', 'map', 'filter', 'take_while', 'take_first', 'skip', 'enumerate', 'zip']) assert(names(r).includes(n), n);
+});
 console.log(`${passed} checks passed`);

@@ -132,7 +132,7 @@
           "name": "support.function.builtin.ryn"
         },
         {
-          "match": "(?<=\\.)\\b(map|filter|fold|any|all|for_each|find|take_first|skip|take_while|enumerate|zip|sum|min_by|max_by|sort_by)\\b(?=\\s*\\()",
+          "match": "(?<=\\.)\\b(map|filter|fold|any|all|for_each|find|take_first|skip|take_while|enumerate|zip|sum|min_by|max_by|sort_by|iter)\\b(?=\\s*\\()",
           "name": "support.function.builtin.ryn"
         }
       ]

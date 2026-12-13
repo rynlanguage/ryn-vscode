@@ -48,6 +48,7 @@ const BUILTIN_METHODS = [
   vecMethod('sort', [], '', 'Sorts in place (natural order).', 'fun sort(mut self)'),
   vecMethod('clone', [], 'Vec<T>', 'Deep copy.', 'fun clone(self) -> Vec<T>'),
   vecMethod('as_slice', [], 'Slice<T>', 'Read-only view of the elements.', 'fun as_slice(self) -> &[T]'),
+  vecMethod('iter', [], 'Iter', 'Lazy iterator over a clone of the elements; adapters (map, filter, ...) stay lazy until collect().', 'fun iter(self) -> Iter<T>'),
   vecMethod('map', ['f: fun(T) -> U'], 'Vec<U>', 'New Vec with f applied to each element. The lambda runs in the caller and may capture locals.', 'fun map<U>(self, f: fun(T) -> U) -> Vec<U>'),
   vecMethod('filter', ['predicate: fun(T) -> bool'], 'Vec<T>', 'Elements for which the predicate holds.', 'fun filter(self, predicate: fun(T) -> bool) -> Vec<T>'),
   vecMethod('fold', ['init: U', 'f: fun(U, T) -> U'], 'U', 'Left fold starting from init.', 'fun fold<U>(self, init: U, f: fun(U, T) -> U) -> U'),
@@ -64,6 +65,22 @@ const BUILTIN_METHODS = [
   vecMethod('min_by', ['comparator: fun(T, T) -> bool'], 'Option<T>', 'Smallest element by comparator, or None when empty.', 'fun min_by(self, comparator: fun(T, T) -> bool) -> Option<T>'),
   vecMethod('max_by', ['comparator: fun(T, T) -> bool'], 'Option<T>', 'Largest element by comparator, or None when empty.', 'fun max_by(self, comparator: fun(T, T) -> bool) -> Option<T>'),
   vecMethod('sort_by', ['comparator: fun(T, T) -> bool'], 'Vec<T>', 'A copy sorted ascending by comparator (comparator(a, b) = a before b).', 'fun sort_by(self, comparator: fun(T, T) -> bool) -> Vec<T>'),
+];
+
+// Lazy iterator adapters: `v.iter()` and the combinators on an iterator return an iterator
+// that does no work until `next()`/`collect()` pulls from it. Their `f` is a named function
+// or a typed lambda without captures (capturing lambdas use the eager Vec combinators).
+const iterMethod = (name, params, returns, doc, signature) => ({ name, kind: 'method', owner: 'Iter', pub: true, params: params || [], returns: returns || '', doc, signature });
+const BUILTIN_ITER_METHODS = [
+  iterMethod('next', [], 'Option<T>', 'Next element, or None when exhausted.', 'fun next(mut self) -> Option<T>'),
+  iterMethod('collect', [], 'Vec<T>', 'Drains the iterator into a Vec.', 'fun collect(self) -> Vec<T>'),
+  iterMethod('map', ['f: fun(T) -> U'], 'Iter', 'Lazy map: applies f per element when pulled.', 'fun map<U>(self, f: fun(T) -> U) -> Iter<U>'),
+  iterMethod('filter', ['predicate: fun(T) -> bool'], 'Iter', 'Lazy filter: yields matching elements when pulled.', 'fun filter(self, predicate: fun(T) -> bool) -> Iter<T>'),
+  iterMethod('take_while', ['predicate: fun(T) -> bool'], 'Iter', 'Lazy: yields until the predicate first fails, then stays exhausted.', 'fun take_while(self, predicate: fun(T) -> bool) -> Iter<T>'),
+  iterMethod('take_first', ['count: u64'], 'Iter', 'Lazy: at most count elements.', 'fun take_first(self, count: u64) -> Iter<T>'),
+  iterMethod('skip', ['count: u64'], 'Iter', 'Lazy: skips the first count elements when pulled.', 'fun skip(self, count: u64) -> Iter<T>'),
+  iterMethod('enumerate', ['f: fun(u64, T) -> U'], 'Iter', 'Lazy map with the element index.', 'fun enumerate<U>(self, f: fun(u64, T) -> U) -> Iter<U>'),
+  iterMethod('zip', ['other: Vec<U>', 'f: fun(T, U) -> V'], 'Iter', 'Lazy zip: pairs up to the shorter iterator.', 'fun zip<U, V>(self, other: Vec<U>, f: fun(T, U) -> V) -> Iter<V>'),
 ];
 
 const IDENT = /[A-Za-z_][A-Za-z0-9_]*/;
@@ -151,6 +168,8 @@ class Resolver {
         if (receiver) {
           const sym = this.index.membersOf(receiver.type, receiver.module).find((s) => s.name === m[2]);
           if (sym && sym.returns) return this.normalize(ctx, typeOfText(sym.returns), receiver.module);
+          const builtin = [...BUILTIN_METHODS, ...BUILTIN_ITER_METHODS].find((s) => s.name === m[2] && s.owner === receiver.type);
+          if (builtin && builtin.returns) return this.normalize(ctx, typeOfText(builtin.returns), receiver.module);
         }
       }
       if ((m = annotated.exec(code))) {
@@ -231,11 +250,11 @@ class Resolver {
         const members = this.index.membersOf(type.type, type.module)
           .filter((s) => s.kind === 'method' || s.kind === 'field')
           .filter((s) => s.pub || s.file === require('path').normalize(ctx.file));
-        const builtins = type.type === 'Vec' ? BUILTIN_METHODS : [];
+        const builtins = type.type === 'Vec' ? BUILTIN_METHODS : (type.type === 'Iter' ? BUILTIN_ITER_METHODS : []);
         const all = dedupe([...members, ...builtins]);
         if (all.length) return { kind: 'member', type: type.type, items: all };
       }
-      return { kind: 'member', items: dedupe([...this.index.allMethods(), ...BUILTIN_METHODS]) };
+      return { kind: 'member', items: dedupe([...this.index.allMethods(), ...BUILTIN_METHODS, ...BUILTIN_ITER_METHODS]) };
     }
     const items = [];
     for (const k of KEYWORDS) items.push({ name: k, kind: 'keyword' });
@@ -283,12 +302,16 @@ class Resolver {
       if (type) {
         const hit = this.index.membersOf(type.type, type.module).find((s) => s.name === word.text);
         if (hit) return hit;
+        if (type.type === 'Iter') {
+          const iterBuiltin = BUILTIN_ITER_METHODS.find((s) => s.name === word.text);
+          if (iterBuiltin) return iterBuiltin;
+        }
         if (type.type === 'Vec') {
           const builtin = BUILTIN_METHODS.find((s) => s.name === word.text);
           if (builtin) return builtin;
         }
       }
-      return this.index.allMethods().find((s) => s.name === word.text) || BUILTIN_METHODS.find((s) => s.name === word.text) || null;
+      return this.index.allMethods().find((s) => s.name === word.text) || BUILTIN_METHODS.find((s) => s.name === word.text) || BUILTIN_ITER_METHODS.find((s) => s.name === word.text) || null;
     }
     const own = ctx.symbols.find((s) => s.name === word.text && !s.owner);
     if (own) return own;
@@ -331,12 +354,16 @@ class Resolver {
       if (type) {
         const hit = this.index.membersOf(type.type, type.module).find((s) => s.name === name);
         if (hit) return hit;
+        if (type.type === 'Iter') {
+          const iterBuiltin = BUILTIN_ITER_METHODS.find((s) => s.name === name);
+          if (iterBuiltin) return iterBuiltin;
+        }
         if (type.type === 'Vec') {
           const builtin = BUILTIN_METHODS.find((s) => s.name === name);
           if (builtin) return builtin;
         }
       }
-      return this.index.allMethods().find((s) => s.name === name) || BUILTIN_METHODS.find((s) => s.name === name) || null;
+      return this.index.allMethods().find((s) => s.name === name) || BUILTIN_METHODS.find((s) => s.name === name) || BUILTIN_ITER_METHODS.find((s) => s.name === name) || null;
     }
     if (colons > 0) {
       const name = callee.slice(colons + 2);
@@ -393,4 +420,4 @@ function dedupe(items) {
   });
 }
 
-module.exports = { Resolver, KEYWORDS, PRIMITIVES, BUILTIN_TYPES, BUILTIN_METHODS, typeOfText, splitChain };
+module.exports = { Resolver, KEYWORDS, PRIMITIVES, BUILTIN_TYPES, BUILTIN_METHODS, BUILTIN_ITER_METHODS, typeOfText, splitChain };

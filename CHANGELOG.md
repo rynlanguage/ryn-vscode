@@ -9,6 +9,9 @@
   `map`, `filter`, `fold`, `any`, `all`, `for_each`, `find`, `take_first`, `skip`, `take_while`,
   `enumerate`, `zip`, `sum`, `min_by`, `max_by` and `sort_by`; combinators are also highlighted
   as built-ins, and lambda parameters (`x => ...`, `(a, x) => ...`) are highlighted as parameters.
+- Lazy iterators: `v.iter()` with `next()`/`collect()` and the lazy adapters `map`, `filter`,
+  `take_while`, `take_first`, `skip`, `enumerate` and `zip` complete, hover and show signature
+  help like the eager combinators.
 
 ## 0.1.0
 
