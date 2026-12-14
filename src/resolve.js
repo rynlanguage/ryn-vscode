@@ -74,6 +74,7 @@ const iterMethod = (name, params, returns, doc, signature) => ({ name, kind: 'me
 const BUILTIN_ITER_METHODS = [
   iterMethod('next', [], 'Option<T>', 'Next element, or None when exhausted.', 'fun next(mut self) -> Option<T>'),
   iterMethod('collect', [], 'Vec<T>', 'Drains the iterator into a Vec.', 'fun collect(self) -> Vec<T>'),
+  iterMethod('count', [], 'u64', 'Number of remaining elements (drains the iterator).', 'fun count(mut self) -> u64'),
   iterMethod('map', ['f: fun(T) -> U'], 'Iter', 'Lazy map: applies f per element when pulled.', 'fun map<U>(self, f: fun(T) -> U) -> Iter<U>'),
   iterMethod('filter', ['predicate: fun(T) -> bool'], 'Iter', 'Lazy filter: yields matching elements when pulled.', 'fun filter(self, predicate: fun(T) -> bool) -> Iter<T>'),
   iterMethod('take_while', ['predicate: fun(T) -> bool'], 'Iter', 'Lazy: yields until the predicate first fails, then stays exhausted.', 'fun take_while(self, predicate: fun(T) -> bool) -> Iter<T>'),
