@@ -5688,6 +5688,43 @@
     ],
     "returns": "",
     "doc": ""
+   },
+   {
+    "kind": "function",
+    "name": "c_lib",
+    "module": "std::mem",
+    "pub": true,
+    "owner": "",
+    "signature": "pub fun c_lib() -> *u8",
+    "params": [],
+    "returns": "*u8",
+    "doc": "The host C library (`libc.so.6` on Linux, `ucrtbase.dll` on Windows), loaded per call."
+   },
+   {
+    "kind": "function",
+    "name": "calloc_zero",
+    "module": "std::mem",
+    "pub": true,
+    "owner": "",
+    "signature": "pub fun calloc_zero(size: u64) -> *u8",
+    "params": [
+     "size: u64"
+    ],
+    "returns": "*u8",
+    "doc": "Zeroed heap memory from the C library's `calloc` (null when unavailable)."
+   },
+   {
+    "kind": "function",
+    "name": "free_ptr",
+    "module": "std::mem",
+    "pub": true,
+    "owner": "",
+    "signature": "pub fun free_ptr(ptr: *u8)",
+    "params": [
+     "ptr: *u8"
+    ],
+    "returns": "",
+    "doc": "Frees memory from `calloc_zero` with the C library's `free` (null-safe)."
    }
   ],
   "mmx": [
